@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Mente que Performa — Guia de Performance para Jovens Profissionais</title>
+<meta name="description" content="Pare de trabalhar muito e avançar pouco. O guia prático de performance e carreira para quem quer crescer sem se destruir no processo.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:  #080809;
+  --dark:   #0E0E10;
+  --card:   #141416;
+  --border: #1C1C20;
+  --gold:   #C8A951;
+  --gold2:  #E2C06A;
+  --gdim:   #5C4B1E;
+  --white:  #EEEAE2;
+  --muted:  #52525C;
+  --body:   #8E8A84;
+  --red:    #E05252;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Sora', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* GRAIN */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.028; pointer-events: none; z-index: 9999;
+}
+
+/* ── STICKY BAR ── */
+.sticky-bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(8,8,9,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 100;
+  transform: translateY(-100%);
+  transition: transform .4s ease;
+}
+.sticky-bar.visible { transform: translateY(0); }
+.sticky-bar-title { font-size: 13px; font-weight: 600; color: var(--white); }
+.sticky-bar-cta {
+  background: var(--gold); color: var(--black);
+  font-size: 12px; font-weight: 600;
+  padding: 8px 20px; border-radius: 2px;
+  text-decoration: none; letter-spacing: .04em;
+  transition: background .2s;
+}
+.sticky-bar-cta:hover { background: var(--gold2); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 100px 24px 80px;
+  position: relative; overflow: hidden;
+}
+
+.hero-ambient {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 70% 20%, rgba(200,169,81,.09) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 70% at 10% 80%, rgba(200,169,81,.05) 0%, transparent 50%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.hero-inner {
+  max-width: 760px; margin: 0 auto;
+  position: relative; text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,169,81,.1);
+  border: 1px solid rgba(200,169,81,.25);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 32px;
+  animation: fadeUp .6s ease both;
+}
+
+.hero-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--gold); border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.7); }
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 900; line-height: 1.0;
+  letter-spacing: -.02em; color: var(--white);
+  margin-bottom: 8px;
+  animation: fadeUp .6s .1s ease both;
+}
+
+.hero-title em { font-style: italic; color: var(--gold); }
+
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-style: italic; font-weight: 700;
+  color: var(--body); margin-bottom: 28px;
+  animation: fadeUp .6s .2s ease both;
+}
+
+.hero-desc {
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 300; color: var(--body);
+  line-height: 1.75; max-width: 580px;
+  margin: 0 auto 40px;
+  animation: fadeUp .6s .3s ease both;
+}
+
+.hero-desc strong { color: var(--white); font-weight: 600; }
+
+.hero-cta-group {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  animation: fadeUp .6s .4s ease both;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: var(--black);
+  font-family: 'Sora', sans-serif;
+  font-size: 15px; font-weight: 700;
+  padding: 18px 40px; border-radius: 2px;
+  text-decoration: none; letter-spacing: .02em;
+  transition: all .25s; position: relative; overflow: hidden;
+  border: none; cursor: pointer;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.15) 0%, transparent 60%);
+}
+
+.btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,169,81,.25); }
+
+.btn-arrow { font-size: 18px; transition: transform .2s; }
+.btn-primary:hover .btn-arrow { transform: translateX(4px); }
+
+.hero-guarantee {
+  font-size: 12px; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.hero-guarantee-icon { color: var(--gold); font-size: 14px; }
+
+.hero-proof {
+  margin-top: 64px;
+  display: flex; justify-content: center; gap: 48px;
+  animation: fadeUp .6s .5s ease both;
+}
+
+.hero-proof-item { text-align: center; }
+.hero-proof-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 900; color: var(--gold);
+  line-height: 1;
+}
+.hero-proof-label { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: .06em; text-transform: uppercase; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PAIN SECTION ── */
+.pain {
+  padding: 80px 24px;
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.pain-inner { max-width: 680px; margin: 0 auto; }
+
+.section-eyebrow {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+.pain-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900; line-height: 1.15;
+  color: var(--white); margin-bottom: 32px;
+}
+
+.pain-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+.pain-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--card); border: 1px solid var(--border);
+  padding: 18px 22px; border-left: 3px solid var(--red);
+  font-size: 14px; color: var(--body); line-height: 1.6;
+  opacity: 0; transform: translateX(-16px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.pain-item.visible { opacity: 1; transform: translateX(0); }
+.pain-item strong { color: var(--white); font-weight: 600; }
+.pain-icon { color: var(--red); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.pain-bridge {
+  margin-top: 40px; padding: 28px 32px;
+  background: rgba(200,169,81,.06);
+  border: 1px solid rgba(200,169,81,.2);
+  border-radius: 2px;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-style: italic;
+  color: var(--white); line-height: 1.6;
+}
+
+/* ── WHAT YOU GET ── */
+.what {
+  padding: 80px 24px;
+  background: var(--black);
+}
+
+.what-inner { max-width: 800px; margin: 0 auto; }
+
+.what-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900; color: var(--white);
+  margin-bottom: 8px; line-height: 1.15;
+}
+
+.what-sub { font-size: 15px; color: var(--body); margin-bottom: 48px; line-height: 1.6; }
+
+.chapters-grid { display: flex; flex-direction: column; gap: 3px; }
+
+.chapter-card {
+  display: grid; grid-template-columns: 64px 1fr;
+  background: var(--card); border: 1px solid var(--border);
+  overflow: hidden; transition: border-color .2s;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s ease, border-color .2s;
+}
+.chapter-card.visible { opacity: 1; transform: translateY(0); }
+.chapter-card:nth-child(2) { transition-delay: .05s; }
+.chapter-card:nth-child(3) { transition-delay: .10s; }
+.chapter-card:nth-child(4) { transition-delay: .15s; }
+.chapter-card:nth-child(5) { transition-delay: .20s; }
+.chapter-card:nth-child(6) { transition-delay: .25s; }
+.chapter-card:hover { border-color: var(--gdim); }
+
+.chapter-num-col {
+  background: rgba(200,169,81,.06);
+  border-right: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 900; color: var(--gdim);
+}
+
+.chapter-info { padding: 20px 24px; }
+
+.chapter-tag {
+  font-size: 9px; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+
+.chapter-name {
+  font-size: 14px; font-weight: 600;
+  color: var(--white); margin-bottom: 4px; line-height: 1.4;
+}
+
+.chapter-desc { font-size: 12px; color: var(--body); line-height: 1.6; }
+
+/* ── FOR WHO ── */
+.forwho {
+  padding: 80px 24px;
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.forwho-inner { max-width: 680px; margin: 0 auto; }
+
+.forwho-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900; color: var(--white);
+  margin-bottom: 32px; line-height: 1.15;
+}
+
+.forwho-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 40px; }
+
+.forwho-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--card); border: 1px solid var(--border);
+  padding: 16px 20px; border-left: 3px solid var(--gold);
+  font-size: 14px; color: var(--body); line-height: 1.6;
+}
+.forwho-item strong { color: var(--white); font-weight: 600; }
+.forwho-icon { color: var(--gold); font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+
+/* ── RESULTS ── */
+.results {
+  padding: 80px 24px;
+  background: var(--black);
+}
+
+.results-inner { max-width: 800px; margin: 0 auto; }
+
+.results-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900; color: var(--white);
+  margin-bottom: 40px; line-height: 1.15;
+}
+
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+
+.result-card {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 28px; position: relative; overflow: hidden;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s ease;
+}
+.result-card:hover::before { transform: scaleX(1); }
+
+.result-icon { font-size: 28px; margin-bottom: 12px; }
+.result-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 6px; line-height: 1.4; }
+.result-desc { font-size: 12px; color: var(--body); line-height: 1.65; }
+
+/* ── PRICING ── */
+.pricing {
+  padding: 80px 24px;
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+}
+
+.pricing-inner { max-width: 520px; margin: 0 auto; text-align: center; }
+
+.pricing-eyebrow {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+}
+
+.pricing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 900; color: var(--white);
+  margin-bottom: 8px; line-height: 1.2;
+}
+
+.pricing-sub { font-size: 14px; color: var(--body); margin-bottom: 40px; line-height: 1.6; }
+
+.pricing-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  padding: 40px 36px; margin-bottom: 16px;
+  position: relative;
+}
+
+.pricing-label {
+  position: absolute; top: -1px; right: 24px;
+  background: var(--gold); color: var(--black);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  padding: 4px 12px;
+}
+
+.pricing-product { font-size: 13px; color: var(--muted); margin-bottom: 4px; letter-spacing: .06em; text-transform: uppercase; }
+
+.pricing-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900; color: var(--white);
+  margin-bottom: 24px;
+}
+
+.pricing-items { list-style: none; margin-bottom: 32px; text-align: left; }
+
+.pricing-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px; color: var(--body);
+}
+.pricing-item:last-child { border-bottom: none; }
+.pricing-check { color: var(--gold); font-size: 13px; flex-shrink: 0; }
+
+.pricing-value-row {
+  display: flex; align-items: baseline; justify-content: center;
+  gap: 8px; margin-bottom: 24px;
+}
+
+.pricing-old {
+  font-size: 14px; color: var(--muted);
+  text-decoration: line-through;
+}
+
+.pricing-currency {
+  font-size: 18px; font-weight: 600; color: var(--gold);
+  align-self: flex-start; margin-top: 6px;
+}
+
+.pricing-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 900; color: var(--gold);
+  line-height: 1;
+}
+
+.pricing-installment { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+
+.pricing-disclaimer { font-size: 11px; color: var(--muted); margin-top: 16px; line-height: 1.6; }
+
+/* ── GUARANTEE ── */
+.guarantee-strip {
+  display: flex; align-items: center; gap: 16px;
+  background: rgba(200,169,81,.06);
+  border: 1px solid rgba(200,169,81,.18);
+  padding: 20px 24px; margin-top: 16px;
+  text-align: left;
+}
+
+.guarantee-icon { font-size: 32px; flex-shrink: 0; }
+.guarantee-text { font-size: 13px; color: var(--body); line-height: 1.6; }
+.guarantee-text strong { color: var(--white); font-weight: 600; }
+
+/* ── FAQ ── */
+.faq {
+  padding: 80px 24px;
+  background: var(--black);
+  border-top: 1px solid var(--border);
+}
+
+.faq-inner { max-width: 620px; margin: 0 auto; }
+
+.faq-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 900; color: var(--white);
+  margin-bottom: 40px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border); overflow: hidden;
+}
+
+.faq-q {
+  width: 100%; background: none; border: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 0; cursor: pointer; text-align: left;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px; font-weight: 600; color: var(--white);
+  line-height: 1.4; gap: 16px;
+}
+
+.faq-icon {
+  width: 24px; height: 24px; flex-shrink: 0;
+  border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 14px;
+  transition: transform .3s, background .2s;
+}
+
+.faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(200,169,81,.1); }
+
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s ease, padding .3s ease;
+  font-size: 13px; color: var(--body); line-height: 1.75;
+}
+
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+/* ── FINAL CTA ── */
+.final-cta {
+  padding: 100px 24px;
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  text-align: center; position: relative; overflow: hidden;
+}
+
+.final-cta-ambient {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(200,169,81,.07) 0%, transparent 60%);
+}
+
+.final-cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 900; color: var(--white);
+  line-height: 1.1; margin-bottom: 16px; position: relative;
+}
+
+.final-cta-title em { font-style: italic; color: var(--gold); }
+
+.final-cta-sub {
+  font-size: 15px; color: var(--body);
+  max-width: 480px; margin: 0 auto 40px;
+  line-height: 1.7; position: relative;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 32px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; color: var(--muted); letter-spacing: .06em;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .hero-proof { gap: 28px; }
+  .results-grid { grid-template-columns: 1fr; }
+  .sticky-bar-title { display: none; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <span class="sticky-bar-title">A Mente que Performa — Edição Premium</span>
+  <a href="#comprar" class="sticky-bar-cta">Quero por R$ 37 →</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-ambient"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Guia de Performance &amp; Carreira · 2026
+    </div>
+
+    <h1 class="hero-title">A Mente<br>que <em>Performa</em></h1>
+    <p class="hero-subtitle">Clareza, consistência e alta performance<br>sem viver no limite.</p>
+
+    <p class="hero-desc">
+      Você trabalha muito, responde tudo, entra em toda reunião — e ainda termina o dia com a sensação de que <strong>não avançou nada que realmente importa.</strong> Este guia existe para mudar isso. Sem teoria. Sem motivação vazia. Com método que funciona em terça-feira real.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="#comprar" class="btn-primary">
+        Quero o guia por R$ 37
+        <span class="btn-arrow">→</span>
+      </a>
+      <span class="hero-guarantee">
+        <span class="hero-guarantee-icon">🔒</span>
+        Acesso imediato · Garantia de 7 dias
+      </span>
+    </div>
+
+    <div class="hero-proof">
+      <div class="hero-proof-item">
+        <div class="hero-proof-num">5</div>
+        <div class="hero-proof-label">Capítulos práticos</div>
+      </div>
+      <div class="hero-proof-item">
+        <div class="hero-proof-num">5min</div>
+        <div class="hero-proof-label">Por exercício</div>
+      </div>
+      <div class="hero-proof-item">
+        <div class="hero-proof-num">7</div>
+        <div class="hero-proof-label">Dias de garantia</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ DOR ══ -->
+<section class="pain">
+  <div class="pain-inner">
+    <div class="section-eyebrow">Você se identifica?</div>
+    <h2 class="pain-title">Isso acontece com você toda semana — e você sabe disso.</h2>
+
+    <ul class="pain-list">
+      <li class="pain-item reveal">
+        <span class="pain-icon">✕</span>
+        <span>Você <strong>reserva tempo para o que importa</strong>, mas o dia te engole antes de começar.</span>
+      </li>
+      <li class="pain-item reveal">
+        <span class="pain-icon">✕</span>
+        <span>Trabalha mais do que qualquer pessoa da equipe — e ainda sente que <strong>está sempre atrasado.</strong></span>
+      </li>
+      <li class="pain-item reveal">
+        <span class="pain-icon">✕</span>
+        <span>Tenta criar disciplina toda segunda, <strong>quebra na quarta</strong>, sente culpa na sexta.</span>
+      </li>
+      <li class="pain-item reveal">
+        <span class="pain-icon">✕</span>
+        <span>Sabe exatamente o que deveria fazer — mas <strong>não consegue sustentar o ritmo</strong> por mais de uma semana.</span>
+      </li>
+      <li class="pain-item reveal">
+        <span class="pain-icon">✕</span>
+        <span>Termina o dia exausto, mas com a sensação de que <strong>não construiu nada sólido.</strong></span>
+      </li>
+    </ul>
+
+    <div class="pain-bridge reveal">
+      O problema não é você. É que ninguém te ensinou a operar com clareza numa rotina que foi desenhada para te fragmentar. Isso tem solução. E ela é mais simples do que parece.
+    </div>
+  </div>
+</section>
+
+<!-- ══ O QUE VOCÊ RECEBE ══ -->
+<section class="what">
+  <div class="what-inner">
+    <div class="section-eyebrow reveal">O que está dentro</div>
+    <h2 class="what-title reveal">5 capítulos. Cada um com método,<br>exemplos e um exercício de 5 minutos.</h2>
+    <p class="what-sub reveal">Sem teoria que não sobrevive a uma terça-feira real. Cada capítulo foi construído para virar decisão — não só reflexão.</p>
+
+    <div class="chapters-grid">
+      <div class="chapter-card reveal">
+        <div class="chapter-num-col">01</div>
+        <div class="chapter-info">
+          <div class="chapter-tag">Sobrecarga Mental</div>
+          <div class="chapter-name">Sua mente não está fraca. Está sobrecarregada.</div>
+          <div class="chapter-desc">Como aliviar o ruído que sequestra sua atenção — e criar espaço para o que realmente importa.</div>
+        </div>
+      </div>
+      <div class="chapter-card reveal">
+        <div class="chapter-num-col">02</div>
+        <div class="chapter-info">
+          <div class="chapter-tag">Direção</div>
+          <div class="chapter-name">Clareza brutal: quem sabe o que quer, produz melhor.</div>
+          <div class="chapter-desc">Como transformar ambição vaga em prioridade concreta de 90 dias — e parar de trabalhar para a urgência dos outros.</div>
+        </div>
+      </div>
+      <div class="chapter-card reveal">
+        <div class="chapter-num-col">03</div>
+        <div class="chapter-info">
+          <div class="chapter-tag">Consistência</div>
+          <div class="chapter-name">Disciplina leve: consistência vale mais que intensidade.</div>
+          <div class="chapter-desc">Como instalar hábitos que sobrevivem aos dias ruins — e construir reputação de quem entrega sempre.</div>
+        </div>
+      </div>
+      <div class="chapter-card reveal">
+        <div class="chapter-num-col">04</div>
+        <div class="chapter-info">
+          <div class="chapter-tag">Atenção</div>
+          <div class="chapter-name">Foco é uma habilidade, não um dom.</div>
+          <div class="chapter-desc">Como treinar atenção profunda num ambiente desenhado para te interromper — e entregar trabalho de outro nível.</div>
+        </div>
+      </div>
+      <div class="chapter-card reveal">
+        <div class="chapter-num-col">05</div>
+        <div class="chapter-info">
+          <div class="chapter-tag">Sustentabilidade</div>
+          <div class="chapter-name">Alta performance sem autodestruição.</div>
+          <div class="chapter-desc">Como crescer rápido sem se quebrar no processo — e sustentar seu melhor por muito tempo.</div>
+        </div>
+      </div>
+      <div class="chapter-card reveal">
+        <div class="chapter-num-col">+</div>
+        <div class="chapter-info">
+          <div class="chapter-tag">Bônus</div>
+          <div class="chapter-name">Plano de ação das próximas 72 horas.</div>
+          <div class="chapter-desc">6 ações concretas para aplicar ainda esta semana — sem precisar de condição perfeita para começar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARA QUEM É ══ -->
+<section class="forwho">
+  <div class="forwho-inner">
+    <div class="section-eyebrow reveal">Para quem é</div>
+    <h2 class="forwho-title reveal">Este guia foi feito para você se…</h2>
+
+    <ul class="forwho-list">
+      <li class="forwho-item reveal">
+        <span class="forwho-icon">✦</span>
+        <span>Você tem entre 25 e 35 anos e sente que <strong>deveria estar mais avançado</strong> do que está.</span>
+      </li>
+      <li class="forwho-item reveal">
+        <span class="forwho-icon">✦</span>
+        <span>Você é ambicioso, entrega bem — mas ainda não descobriu como <strong>crescer sem virar refém da rotina.</strong></span>
+      </li>
+      <li class="forwho-item reveal">
+        <span class="forwho-icon">✦</span>
+        <span>Você já leu sobre produtividade, mas <strong>nada sobreviveu à segunda semana</strong> de aplicação.</span>
+      </li>
+      <li class="forwho-item reveal">
+        <span class="forwho-icon">✦</span>
+        <span>Você quer crescer profissionalmente sem precisar <strong>sacrificar saúde, clareza e equilíbrio</strong> para isso.</span>
+      </li>
+      <li class="forwho-item reveal">
+        <span class="forwho-icon">✦</span>
+        <span>Você quer um método que <strong>funcione em terça-feira real</strong> — não só em semana tranquila.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ RESULTADOS ══ -->
+<section class="results">
+  <div class="results-inner">
+    <div class="section-eyebrow reveal">O que muda depois</div>
+    <h2 class="results-title reveal">O que você vai ter depois de aplicar.</h2>
+
+    <div class="results-grid">
+      <div class="result-card reveal">
+        <div class="result-icon">🧠</div>
+        <div class="result-title">Clareza de onde colocar sua energia</div>
+        <div class="result-desc">Você vai saber distinguir o que realmente move sua carreira do que apenas ocupa seu tempo.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-icon">🎯</div>
+        <div class="result-title">Um alvo claro para os próximos 90 dias</div>
+        <div class="result-desc">Sem tentar crescer em dez frentes ao mesmo tempo. Uma direção que você consegue defender no dia a dia.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-icon">🔁</div>
+        <div class="result-title">Hábitos que sobrevivem aos dias ruins</div>
+        <div class="result-desc">Disciplina desenhada para funcionar mesmo quando você não está no seu melhor dia.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-icon">⚡</div>
+        <div class="result-title">Capacidade de foco real</div>
+        <div class="result-desc">Blocos de atenção profunda que produzem em 40 minutos o que levaria o dia inteiro fragmentado.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-icon">📈</div>
+        <div class="result-title">Performance sem colapso</div>
+        <div class="result-desc">Um modelo de operação que você consegue sustentar — e não apenas aguentar por algumas semanas.</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="result-icon">🏆</div>
+        <div class="result-title">Reputação de quem entrega sempre</div>
+        <div class="result-desc">Padrão consistente que a liderança percebe — não por barulho, mas por presença constante de resultado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PREÇO ══ -->
+<section class="pricing" id="comprar">
+  <div class="pricing-inner">
+    <div class="pricing-eyebrow">Acesso imediato</div>
+    <h2 class="pricing-title reveal">Invista menos do que um almoço. Leve mais do que um curso.</h2>
+    <p class="pricing-sub reveal">Um guia direto, sem enrolação, com método que você aplica ainda hoje.</p>
+
+    <div class="pricing-card reveal">
+      <div class="pricing-label">Mais popular</div>
+      <div class="pricing-product">E-book Digital</div>
+      <div class="pricing-name">A Mente que Performa</div>
+
+      <ul class="pricing-items">
+        <li class="pricing-item"><span class="pricing-check">✦</span> 5 capítulos práticos com método e exercício</li>
+        <li class="pricing-item"><span class="pricing-check">✦</span> Plano de ação das próximas 72 horas</li>
+        <li class="pricing-item"><span class="pricing-check">✦</span> PDF premium — leia onde quiser</li>
+        <li class="pricing-item"><span class="pricing-check">✦</span> Acesso imediato após o pagamento</li>
+        <li class="pricing-item"><span class="pricing-check">✦</span> Garantia de 7 dias ou seu dinheiro de volta</li>
+      </ul>
+
+      <div class="pricing-value-row">
+        <span class="pricing-old">R$ 97</span>
+        <span class="pricing-currency">R$</span>
+        <span class="pricing-price">37</span>
+      </div>
+      <div class="pricing-installment">ou 2× de R$ 19,50 sem juros</div>
+
+      <a href="#" class="btn-primary" style="width:100%; justify-content:center; font-size:16px; padding:20px;">
+        Quero acesso agora <span class="btn-arrow">→</span>
+      </a>
+
+      <p class="pricing-disclaimer">🔒 Compra 100% segura · Pagamento via cartão, Pix ou boleto · Receba o PDF imediatamente</p>
+    </div>
+
+    <div class="guarantee-strip reveal">
+      <span class="guarantee-icon">🛡️</span>
+      <div class="guarantee-text">
+        <strong>Garantia incondicional de 7 dias.</strong> Se você aplicar o método e não sentir diferença na sua forma de operar, devolvemos cada centavo. Sem burocracia, sem pergunta.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq">
+  <div class="faq-inner">
+    <h2 class="faq-title reveal">Perguntas frequentes</h2>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        É para iniciantes ou para quem já tem experiência profissional?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Para os dois. O conteúdo foi escrito para jovens profissionais de 25 a 35 anos — pessoas que já entregam bem, mas sentem que poderiam operar com mais clareza, consistência e menos desgaste. Não é conteúdo básico, mas também não exige nenhum conhecimento prévio.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Quanto tempo vou precisar investir para aplicar?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Cada capítulo tem um exercício de 5 minutos. A leitura completa leva entre 1 e 2 horas. A aplicação começa no mesmo dia. O guia foi construído para funcionar na rotina real — não exige condição perfeita nem grandes blocos de tempo.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Isso é diferente do que já existe sobre produtividade?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Sim. A maioria dos conteúdos de produtividade funciona em semana idealizada. Este guia foi escrito para funcionar em terça-feira real — com reunião extra, urgência, cansaço e tudo mais. O foco é método aplicável, não motivação que dura 15 minutos.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Como vou receber o material?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Imediatamente após a confirmação do pagamento, você receberá o link para download do PDF por e-mail. Funciona em qualquer dispositivo — celular, tablet ou computador.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        E se eu não gostar?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Garantia incondicional de 7 dias. Se você não sentir valor real no material, basta nos contatar e devolvemos 100% do valor. Sem pergunta, sem burocracia. O risco é todo nosso.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FINAL CTA ══ -->
+<section class="final-cta">
+  <div class="final-cta-ambient"></div>
+  <h2 class="final-cta-title reveal">Sua carreira não espera.<br><em>Você também não precisa.</em></h2>
+  <p class="final-cta-sub reveal">Pare de terminar o dia exausto sem saber o que realmente avançou. Comece a operar com clareza ainda esta semana.</p>
+  <a href="#comprar" class="btn-primary reveal" style="font-size:16px; padding:20px 48px;">
+    Quero o guia por R$ 37 <span class="btn-arrow">→</span>
+  </a>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <span>© 2026 A Mente que Performa · Edição Premium</span>
+  <span>Todos os direitos reservados</span>
+</footer>
+
+<script>
+// Sticky bar
+const hero = document.querySelector('.hero');
+const bar = document.getElementById('stickyBar');
+const obs = new IntersectionObserver(([e]) => {
+  bar.classList.toggle('visible', !e.isIntersecting);
+}, { threshold: 0.1 });
+obs.observe(hero);
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal, .pain-item, .chapter-card');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => revealObs.observe(r));
+
+// FAQ
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
